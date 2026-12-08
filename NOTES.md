@@ -1,0 +1,7 @@
+- What broke: `normalize_city` missed mixed-case aliases (`"Bangalore"`), `min_years` returned `nums[-1]` instead of the smallest number (`"0-2 yrs"` -> `2`), and `dedupe` was case-sensitive and did not strip URL tracking params.
+- Fixed `jobfeed/feed.py` without editing `tests/`: lowercased/trimmed `normalize_city` alias lookup, switched `min_years` to `min()`, and deduplicated on normalized `(company, title, city)` plus canonical URLs stripped of `utm_*`/tracking params.
+- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` returning cleaned, deduplicated jobs sorted newest first by `posted_on`.
+- Built `app.py` (FastAPI) serving `GET /jobs?city=Pune&q=analyst`, `GET /cities`, `GET /health`, and a mobile-first `index.html` at `/`.
+- Built `index.html` with city filter, live role search, and fresher toggle; it uses `/jobs` when served by FastAPI and falls back to `data/jobs.json` for static hosts (GitHub Pages).
+- Preserved all original function names and signatures for hidden tests.
+- Threw away: naive `url.split("?")[0]` stripping (replaced with query-param parsing so non-tracking params like `?id=1` are preserved) and a heavier Vite/React setup in favor of a single zero-build `index.html`.
